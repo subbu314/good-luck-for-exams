@@ -1,0 +1,135 @@
+{
+  "recipient": "Gunduuuuuuuuuu",
+  "greetings": [
+    "Hey Gunduuuuuuuuuu!",
+    "Kannaaaaaaaaa, you got this!",
+    "Ayy Gunduuuuuuuuuu, let's gooo!",
+    "Gunduuuuuuuuuu, time to shine!",
+    "Hey Gunduuuuuuuuuu, you're a rockstar!",
+    "Kannaaaaaaaaa, crush it today!",
+    "Gunduuuuuuuuuu, the world is yours!",
+    "Hey Gunduuuuuuuuuu, believe in yourself!",
+    "Kannaaaaaaaaa, last one — finish strong!"
+  ],
+  "quotes": [
+    "The expert in anything was once a beginner.",
+    "Believe you can and you're halfway there.",
+    "Success is not final, failure is not fatal: it is the courage to continue that counts.",
+    "You don't have to be great to start, but you have to start to be great.",
+    "The future belongs to those who believe in the beauty of their dreams.",
+    "It always seems impossible until it's done.",
+    "You are braver than you believe, stronger than you seem, and smarter than you think.",
+    "Don't watch the clock; do what it does. Keep going.",
+    "Medicine is a science of uncertainty and an art of probability — but you've got both."
+  ],
+  "exams": [
+    {
+      "sr": 1,
+      "subject": "General Medicine - Paper I",
+      "slug": "general-medicine-1",
+      "date": "2026-04-27",
+      "time": "10:30",
+      "joke": "Why did the doctor carry a red pen? In case they needed to draw blood! 🩸",
+      "themeColor": "#1565C0",
+      "themeColorLight": "#E3F2FD",
+      "themeColorDark": "#0D47A1",
+      "emoji": "💊"
+    },
+    {
+      "sr": 2,
+      "subject": "General Medicine - Paper II",
+      "slug": "general-medicine-2",
+      "date": "2026-04-29",
+      "time": "10:30",
+      "joke": "What did the doctor say to the patient who said 'I feel like a pair of curtains'? 'Pull yourself together!' 🪟",
+      "themeColor": "#1976D2",
+      "themeColorLight": "#BBDEFB",
+      "themeColorDark": "#0D47A1",
+      "emoji": "🩺"
+    },
+    {
+      "sr": 3,
+      "subject": "General Surgery - Paper I",
+      "slug": "general-surgery-1",
+      "date": "2026-05-01",
+      "time": "10:30",
+      "joke": "Why do surgeons wear masks? So nobody can recognize them if something goes wrong! 😷",
+      "themeColor": "#C62828",
+      "themeColorLight": "#FFEBEE",
+      "themeColorDark": "#B71C1C",
+      "emoji": "🔪"
+    },
+    {
+      "sr": 4,
+      "subject": "General Surgery - Paper II",
+      "slug": "general-surgery-2",
+      "date": "2026-05-04",
+      "time": "10:30",
+      "joke": "I told my surgeon a joke before the operation. He had me in stitches! 🪡",
+      "themeColor": "#D32F2F",
+      "themeColorLight": "#FFCDD2",
+      "themeColorDark": "#B71C1C",
+      "emoji": "🏥"
+    },
+    {
+      "sr": 5,
+      "subject": "Obstetrics and Gynaecology - Paper I",
+      "slug": "obg-1",
+      "date": "2026-05-06",
+      "time": "10:30",
+      "joke": "What did the baby say to the obstetrician? 'I'm not ready for this delivery!' 👶",
+      "themeColor": "#AD1457",
+      "themeColorLight": "#FCE4EC",
+      "themeColorDark": "#880E4F",
+      "emoji": "🤱"
+    },
+    {
+      "sr": 6,
+      "subject": "Obstetrics and Gynaecology - Paper II",
+      "slug": "obg-2",
+      "date": "2026-05-08",
+      "time": "10:30",
+      "joke": "Why are obstetricians great comedians? Their timing is always about contractions! ⏱️",
+      "themeColor": "#C2185B",
+      "themeColorLight": "#F8BBD0",
+      "themeColorDark": "#880E4F",
+      "emoji": "👩‍⚕️"
+    },
+    {
+      "sr": 7,
+      "subject": "Paediatrics",
+      "slug": "paediatrics",
+      "date": "2026-05-11",
+      "time": "10:30",
+      "joke": "Why did the kid bring a ladder to the pediatrician? Because the doctor said, 'You need to grow up!' 🪜",
+      "themeColor": "#F9A825",
+      "themeColorLight": "#FFF9C4",
+      "themeColorDark": "#F57F17",
+      "emoji": "👶"
+    },
+    {
+      "sr": 8,
+      "subject": "Ophthalmology",
+      "slug": "ophthalmology",
+      "date": "2026-05-13",
+      "time": "10:30",
+      "joke": "Why did the eye doctor always live on a hill? So they could keep an eye on things! 👁️",
+      "themeColor": "#2E7D32",
+      "themeColorLight": "#E8F5E9",
+      "themeColorDark": "#1B5E20",
+      "emoji": "👓"
+    },
+    {
+      "sr": 9,
+      "subject": "Oto-Rhino-Laryngology (ENT)",
+      "slug": "ent",
+      "date": "2026-05-15",
+      "time": "10:30",
+      "joke": "Why did the ear go to school? To improve its hearing ability... and its attendance! 👂",
+      "themeColor": "#6A1B9A",
+      "themeColorLight": "#F3E5F5",
+      "themeColorDark": "#4A148C",
+      "emoji": "👂"
+    }
+  ]
+}

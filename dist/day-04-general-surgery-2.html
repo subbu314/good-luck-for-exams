@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Good Luck — General Surgery - Paper II | 🏥</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+    :root {
+      --theme: #D32F2F;
+      --theme-light: #FFCDD2;
+      --theme-dark: #B71C1C;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--theme-light) 0%, #ffffff 50%, var(--theme-light) 100%);
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    .floating-emojis {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .floating-emoji {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.15;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.15; }
+      90% { opacity: 0.15; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .exam-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--theme);
+      color: #fff;
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .greeting {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: var(--theme-dark);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    .subject-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--theme);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .countdown-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      border: 2px solid var(--theme-light);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .countdown-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #999;
+      margin-bottom: 1rem;
+    }
+
+    .countdown-timer {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .countdown-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 70px;
+    }
+
+    .countdown-value {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--theme);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .countdown-text {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #aaa;
+      margin-top: 0.3rem;
+    }
+
+    .countdown-done {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--theme);
+    }
+
+    .joke-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      border: 2px solid var(--theme-light);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .joke-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .joke-text {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #555;
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .quote-card {
+      background: linear-gradient(135deg, var(--theme), var(--theme-dark));
+      border-radius: 20px;
+      padding: 2rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    }
+
+    .quote-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+
+    .quote-text::before { content: '\201C'; font-size: 1.5rem; }
+    .quote-text::after { content: '\201D'; font-size: 1.5rem; }
+
+    .confetti-btn {
+      background: linear-gradient(135deg, var(--theme), var(--theme-dark));
+      color: #fff;
+      border: none;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      margin-bottom: 2rem;
+      font-family: 'Nunito', sans-serif;
+      letter-spacing: 0.02em;
+    }
+
+    .confetti-btn:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+    }
+
+    .confetti-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .progress-section {
+      width: 100%;
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      border: 2px solid var(--theme-light);
+      margin-bottom: 2rem;
+    }
+
+    .progress-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #999;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    .progress-track {
+      display: flex;
+      justify-content: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .progress-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+      transition: all 0.3s;
+    }
+
+    .progress-dot.completed {
+      background: #4CAF50;
+      color: #fff;
+    }
+
+    .progress-dot.current {
+      background: var(--theme);
+      color: #fff;
+      box-shadow: 0 0 0 4px var(--theme-light);
+      animation: pulse 2s infinite;
+    }
+
+    .progress-dot.upcoming {
+      background: #f0f0f0;
+      color: #bbb;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 4px var(--theme-light); }
+      50% { box-shadow: 0 0 0 8px var(--theme-light); }
+    }
+
+    .progress-bar-container {
+      margin-top: 1rem;
+      background: #f0f0f0;
+      border-radius: 10px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4CAF50, var(--theme));
+      border-radius: 10px;
+      transition: width 1s ease;
+      width: 38%;
+    }
+
+    .progress-label {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #999;
+      font-weight: 600;
+      margin-top: 0.5rem;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #bbb;
+      padding: 1rem 0 2rem;
+      font-weight: 600;
+    }
+
+    .footer span { color: #e74c3c; }
+
+    canvas#confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    @media (max-width: 480px) {
+      .greeting { font-size: 1.7rem; }
+      .countdown-value { font-size: 2.2rem; }
+      .countdown-unit { min-width: 55px; }
+      .container { padding: 1.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-emojis" id="floatingEmojis"></div>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="container">
+    <div class="exam-badge">
+      <span>🏥</span>
+      <span>Exam 4 of 9</span>
+    </div>
+
+    <h1 class="greeting">Gunduuuuuuuuuu, time to shine!</h1>
+    <h2 class="subject-name">General Surgery - Paper II</h2>
+
+    <div class="countdown-card">
+      <div class="countdown-label">Exam starts in</div>
+      <div class="countdown-timer" id="countdown">
+        <div class="countdown-unit">
+          <div class="countdown-value" id="days">--</div>
+          <div class="countdown-text">Days</div>
+        </div>
+        <div class="countdown-unit">
+          <div class="countdown-value" id="hours">--</div>
+          <div class="countdown-text">Hours</div>
+        </div>
+        <div class="countdown-unit">
+          <div class="countdown-value" id="minutes">--</div>
+          <div class="countdown-text">Mins</div>
+        </div>
+        <div class="countdown-unit">
+          <div class="countdown-value" id="seconds">--</div>
+          <div class="countdown-text">Secs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="joke-card">
+      <div class="joke-icon">😂</div>
+      <p class="joke-text">I told my surgeon a joke before the operation. He had me in stitches! 🪡</p>
+    </div>
+
+    <div class="quote-card">
+      <p class="quote-text">You don't have to be great to start, but you have to start to be great.</p>
+    </div>
+
+    <button class="confetti-btn" onclick="fireConfetti()">
+      🎉 You Got This! Tap for Luck! 🍀
+    </button>
+
+    <div class="progress-section">
+      <div class="progress-title">Exam Journey</div>
+      <div class="progress-track">
+        <div class="progress-dot completed" title="Exam 1">✓</div>
+        <div class="progress-dot completed" title="Exam 2">✓</div>
+        <div class="progress-dot completed" title="Exam 3">✓</div>
+        <div class="progress-dot current" title="Exam 4">4</div>
+        <div class="progress-dot upcoming" title="Exam 5">5</div>
+        <div class="progress-dot upcoming" title="Exam 6">6</div>
+        <div class="progress-dot upcoming" title="Exam 7">7</div>
+        <div class="progress-dot upcoming" title="Exam 8">8</div>
+        <div class="progress-dot upcoming" title="Exam 9">9</div>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill"></div>
+      </div>
+      <div class="progress-label">3 of 9 exams done — keep going!</div>
+    </div>
+
+    <div class="footer">
+      Made with <span>&#10084;</span> for Gunduuuuuuuuuu
+    </div>
+  </div>
+
+  <script>
+    // Countdown Timer
+    const examDate = new Date('2026-05-04T10:30:00');
+    function updateCountdown() {
+      const now = new Date();
+      const diff = examDate - now;
+      if (diff <= 0) {
+        document.getElementById('countdown').innerHTML =
+          '<div class="countdown-done">🔥 It\'s exam time! Go crush it! 🔥</div>';
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Floating emojis
+    const emojis = ['🏥', '✨', '⭐', '🌟', '💪', '📚', '🎓', '🍀'];
+    const container = document.getElementById('floatingEmojis');
+    for (let i = 0; i < 15; i++) {
+      const span = document.createElement('span');
+      span.className = 'floating-emoji';
+      span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      span.style.left = Math.random() * 100 + '%';
+      span.style.animationDuration = (8 + Math.random() * 12) + 's';
+      span.style.animationDelay = (Math.random() * 10) + 's';
+      span.style.fontSize = (1.2 + Math.random() * 1.5) + 'rem';
+      container.appendChild(span);
+    }
+
+    // Confetti
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animating = false;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function randomColor() {
+      const colors = [
+        '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7',
+        '#DDA0DD', '#98D8C8', '#F7DC6F', '#BB8FCE', '#85C1E9',
+        getComputedStyle(document.documentElement).getPropertyValue('--theme').trim()
+      ];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function createParticle(x, y) {
+      return {
+        x, y,
+        vx: (Math.random() - 0.5) * 15,
+        vy: (Math.random() - 0.5) * 15 - 5,
+        size: Math.random() * 8 + 4,
+        color: randomColor(),
+        rotation: Math.random() * 360,
+        rotationSpeed: (Math.random() - 0.5) * 10,
+        gravity: 0.3,
+        opacity: 1,
+        shape: Math.random() > 0.5 ? 'rect' : 'circle'
+      };
+    }
+
+    function fireConfetti() {
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 3;
+      for (let i = 0; i < 120; i++) {
+        particles.push(createParticle(cx, cy));
+      }
+      for (let i = 0; i < 60; i++) {
+        particles.push(createParticle(cx - 150, cy + 50));
+        particles.push(createParticle(cx + 150, cy + 50));
+      }
+      if (!animating) {
+        animating = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.vy += p.gravity;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.rotationSpeed;
+        p.opacity -= 0.008;
+        p.vx *= 0.99;
+
+        if (p.opacity <= 0) { particles.splice(i, 1); return; }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.globalAlpha = p.opacity;
+        ctx.fillStyle = p.color;
+        if (p.shape === 'rect') {
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      if (particles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        animating = false;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    // Auto-fire confetti on load for extra fun
+    window.addEventListener('load', () => {
+      setTimeout(fireConfetti, 500);
+    });
+  </script>
+</body>
+</html>

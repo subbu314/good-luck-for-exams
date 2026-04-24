@@ -1,0 +1,12 @@
+{
+  "name": "exam-wishes",
+  "version": "1.0.0",
+  "description": "Good luck pages for Gunduuuuuuuuuu's exams",
+  "scripts": {
+    "test": "jest",
+    "generate": "node src/generate.js"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  }
+}
