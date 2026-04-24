@@ -1,0 +1,32 @@
+name: Test Telegram Reminder
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Send test reminder
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          URL="https://subbu314.github.io/good-luck-for-exams/day-01-general-medicine-1.html"
+
+          MESSAGE="⏰ *REMINDER: General Medicine - Paper I*
+
+          Copy-paste this to WhatsApp:
+
+          ---
+          💊 Hey Gunduuuuuuuuuu! Good luck for General Medicine - Paper I! Here's something special for you 🍀
+          ${URL}
+          ---
+          You've got this! 💪"
+
+          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            -d chat_id="${TELEGRAM_CHAT_ID}" \
+            -d text="${MESSAGE}" \
+            -d parse_mode="Markdown"
