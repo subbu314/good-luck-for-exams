@@ -675,8 +675,13 @@
         taps >= 10 ? '🩹 ' + taps + ' stitches. The patient is patient...' :
         '😅 ' + taps + ' stitches. Maybe try orthopedics?';
     }
-    btn.textContent = '🔄 Play Again';
-    btn.onclick = function() { location.reload(); };
+    btn.disabled = true;
+    btn.textContent = completed || taps >= TARGET ? '✅ Suture Complete!' : "⏱️ Time's Up!";
+    setTimeout(function() {
+      btn.disabled = false;
+      btn.textContent = '🔄 Play Again';
+      btn.onclick = function() { location.reload(); };
+    }, 3000);
   }
 })();
 

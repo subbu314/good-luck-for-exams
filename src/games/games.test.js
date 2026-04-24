@@ -1,3 +1,6 @@
+/**
+ * @jest-environment jsdom
+ */
 const games = require('./index');
 const examData = require('../exam-data.json');
 
@@ -106,5 +109,79 @@ describe('Specific Game Data', () => {
   test('tuning-fork has Weber/Rinne scenarios', () => {
     expect(games['ent'].js).toContain('Weber');
     expect(games['ent'].js).toContain('Rinne');
+  });
+});
+
+describe('Speed Suture – post-game behavior', () => {
+  let btn, fb;
+
+  beforeEach(() => {
+    jest.useFakeTimers();
+    document.body.innerHTML = games['general-surgery-1'].html;
+    btn = document.getElementById('suture-btn');
+    fb = document.getElementById('game-feedback');
+    // eslint-disable-next-line no-eval
+    eval(games['general-surgery-1'].js);
+  });
+
+  afterEach(() => {
+    jest.useRealTimers();
+    delete window._sutureGame;
+  });
+
+  function tapToWin() {
+    for (let i = 0; i < 30; i++) window._sutureGame.tap();
+  }
+
+  function tapAndTimeout() {
+    window._sutureGame.tap();
+    jest.advanceTimersByTime(5000);
+  }
+
+  test('button is disabled for 3 seconds after winning', () => {
+    tapToWin();
+    expect(btn.disabled).toBe(true);
+  });
+
+  test('button is disabled for 3 seconds after losing', () => {
+    tapAndTimeout();
+    expect(btn.disabled).toBe(true);
+  });
+
+  test('feedback shows a success message after winning', () => {
+    tapToWin();
+    expect(fb.textContent).toMatch(/wound closed/i);
+  });
+
+  test('feedback shows a message after losing', () => {
+    tapAndTimeout();
+    expect(fb.textContent.length).toBeGreaterThan(0);
+  });
+
+  test('button re-enables as Play Again after 3 seconds (win)', () => {
+    tapToWin();
+    jest.advanceTimersByTime(3000);
+    expect(btn.disabled).toBe(false);
+    expect(btn.textContent).toMatch(/play again/i);
+  });
+
+  test('button re-enables as Play Again after 3 seconds (lose)', () => {
+    tapAndTimeout();
+    jest.advanceTimersByTime(3000);
+    expect(btn.disabled).toBe(false);
+    expect(btn.textContent).toMatch(/play again/i);
+  });
+
+  test('button stays disabled before 3 seconds elapse', () => {
+    tapToWin();
+    jest.advanceTimersByTime(2999);
+    expect(btn.disabled).toBe(true);
+  });
+
+  test('taps are ignored while button is disabled after game ends', () => {
+    tapToWin();
+    const textAfterWin = fb.textContent;
+    window._sutureGame.tap();
+    expect(fb.textContent).toBe(textAfterWin);
   });
 });
