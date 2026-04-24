@@ -4,7 +4,8 @@
   "description": "Good luck pages for Gunduuuuuuuuuu's exams",
   "scripts": {
     "test": "jest",
-    "generate": "node src/generate.js"
+    "generate": "node src/generate.js",
+    "deploy": "echo 'Deployed via GitHub Actions on push to main'"
   },
   "devDependencies": {
     "jest": "^29.7.0",
