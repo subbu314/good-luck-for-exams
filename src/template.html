@@ -320,6 +320,8 @@
       z-index: 9999;
     }
 
+    {{miniGameCSS}}
+
     @media (max-width: 480px) {
       .greeting { font-size: 1.7rem; }
       .countdown-value { font-size: 2.2rem; }
@@ -372,6 +374,8 @@
     <div class="quote-card">
       <p class="quote-text">{{quote}}</p>
     </div>
+
+    {{miniGameHTML}}
 
     <button class="confetti-btn" onclick="fireConfetti()">
       🎉 You Got This! Tap for Luck! 🍀
@@ -522,6 +526,8 @@
     window.addEventListener('load', () => {
       setTimeout(fireConfetti, 500);
     });
+
+    {{miniGameJS}}
   </script>
 </body>
 </html>

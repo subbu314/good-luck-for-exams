@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const games = require('./games');
 
 function buildProgressDots(currentIndex, total) {
   let dots = '';
@@ -26,6 +27,8 @@ function renderTemplate(template, exam, index, data) {
   const progressPercent = total > 1 ? Math.round((completed / (total - 1)) * 100) : 0;
   const isoDateTime = `${exam.date}T${exam.time}:00`;
 
+  const game = games[exam.slug] || { html: '', css: '', js: '' };
+
   let html = template
     .replace(/\{\{subject\}\}/g, exam.subject)
     .replace(/\{\{emoji\}\}/g, exam.emoji || '📝')
@@ -40,7 +43,10 @@ function renderTemplate(template, exam, index, data) {
     .replace(/\{\{isoDateTime\}\}/g, isoDateTime)
     .replace(/\{\{progressDots\}\}/g, buildProgressDots(index, total))
     .replace(/\{\{progressPercent\}\}/g, String(progressPercent))
-    .replace(/\{\{completedExams\}\}/g, String(completed));
+    .replace(/\{\{completedExams\}\}/g, String(completed))
+    .replace(/\{\{miniGameCSS\}\}/g, game.css)
+    .replace(/\{\{miniGameHTML\}\}/g, game.html)
+    .replace(/\{\{miniGameJS\}\}/g, game.js);
 
   return html;
 }

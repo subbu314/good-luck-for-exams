@@ -50,6 +50,20 @@ describe('Exam Data Integrity', () => {
   });
 });
 
+describe('Template Placeholders', () => {
+  test('template contains miniGameCSS placeholder', () => {
+    expect(template).toContain('{{miniGameCSS}}');
+  });
+
+  test('template contains miniGameHTML placeholder', () => {
+    expect(template).toContain('{{miniGameHTML}}');
+  });
+
+  test('template contains miniGameJS placeholder', () => {
+    expect(template).toContain('{{miniGameJS}}');
+  });
+});
+
 describe('Template Rendering', () => {
   const rendered = renderTemplate(template, examData.exams[0], 0, examData);
 
@@ -149,5 +163,55 @@ describe('Generator Output', () => {
     files.forEach((file) => {
       expect(file.filename).toMatch(/^day-\d{2}-[\w-]+\.html$/);
     });
+  });
+});
+
+describe('Mini-Game Integration', () => {
+  let files;
+
+  beforeAll(() => {
+    files = generateAll(examData, template);
+  });
+
+  test('no leftover miniGame placeholders in rendered HTML', () => {
+    files.forEach((file) => {
+      expect(file.content).not.toContain('{{miniGameCSS}}');
+      expect(file.content).not.toContain('{{miniGameHTML}}');
+      expect(file.content).not.toContain('{{miniGameJS}}');
+    });
+  });
+
+  test('each page contains its mini-game HTML', () => {
+    files.forEach((file) => {
+      expect(file.content).toContain('id="mini-game"');
+      expect(file.content).toContain('mini-game-title');
+    });
+  });
+
+  test('each page has unique game content', () => {
+    const gameHtmls = files.map((f) => {
+      const match = f.content.match(/id="mini-game"[\s\S]*?<\/div>\s*<button class="confetti-btn"/);
+      return match ? match[0] : '';
+    });
+    const unique = new Set(gameHtmls);
+    expect(unique.size).toBe(9);
+  });
+
+  test('each page has mini-game CSS injected', () => {
+    files.forEach((file) => {
+      expect(file.content).toContain('.mini-game-card');
+    });
+  });
+
+  test('specific games appear on correct pages', () => {
+    expect(files[0].content).toContain('Spot the Diagnosis');
+    expect(files[1].content).toContain('ECG or Modern Art');
+    expect(files[2].content).toContain('Speed Suture');
+    expect(files[3].content).toContain('Steady Hand');
+    expect(files[4].content).toContain('Due Date Predictor');
+    expect(files[5].content).toContain('Baby Name or Medical Term');
+    expect(files[6].content).toContain('Growth Milestone Quiz');
+    expect(files[7].content).toContain('The Eye Test');
+    expect(files[8].content).toContain('Tuning Fork Challenge');
   });
 });
